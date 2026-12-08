@@ -1334,9 +1334,6 @@
         savedLang = localStorage.getItem("portfolio-lang") || "uz";
         savedTheme = localStorage.getItem("portfolio-theme") || "dark";
       } catch (_) {}
-      setLanguage(savedLang);
-      setTheme(savedTheme);
-
       // === Automatic 4-Season Engine & Real-Time Clock ===
       const SEASON_NAMES = {
         winter: { uz: "Qish", en: "Winter", ru: "Зима", icon: "❄️" },
@@ -1430,11 +1427,9 @@
       setInterval(updateClock, 1000);
 
 
-      updateSeasonLabel(savedLang);
 
       // Canvas particle system
-      const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      let fxEnabled = !prefersReduced;
+      let fxEnabled = true;
       try {
         const savedFx = localStorage.getItem("portfolio-season-fx");
         if (savedFx === "off") fxEnabled = false;
@@ -1576,6 +1571,8 @@
         });
       }
 
+      setLanguage(savedLang);
+      setTheme(savedTheme);
       window.addEventListener("resize", resizeCanvas);
       resizeCanvas();
       applyFxState();
